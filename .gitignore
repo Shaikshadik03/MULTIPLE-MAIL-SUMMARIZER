@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Database & Secrets
+*.db
+.encryption_key
+.env
+.env.*
+!.env.example
+*.log
+
+# Flutter & Android Build Artifacts
+*.apk
+*.jks
+*.keystore
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+**/ios/Pods/
+**/ios/.symlinks/
+
+# Duplicate nested folder
+multi-inbox-agent/

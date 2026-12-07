@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InboxAI — Executive Assistant & Opportunity Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- TOP NAVIGATION -->
+    <header class="top-nav">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div class="brand-info">
+          <h1>InboxAI <span>Executive</span></h1>
+          <p class="tagline">One place • All inboxes • Zero noise • Pure clarity</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a href="/download/apk" class="btn btn-secondary" download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download APK
+        </a>
+        <button class="btn btn-secondary" id="btnSettings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings & Keys
+        </button>
+        <button class="btn btn-primary" id="btnTriggerScan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Run Intelligence Scan
+        </button>
+      </div>
+    </header>
+
+    <!-- METRICS STRIP -->
+    <section class="metrics-bar">
+      <div class="metric-card">
+        <span class="metric-label">Connected Inboxes</span>
+        <div class="metric-value-row">
+          <span class="metric-value" id="metricInboxesCount">0</span>
+          <span class="metric-badge green" id="metricInboxesBadge">0 Active</span>
+        </div>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Action Items Flagged</span>
+        <div class="metric-value-row">
+          <span class="metric-value" id="metricActionsCount">0</span>
+          <span class="metric-badge purple">Filtered Triage</span>
+        </div>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Opportunity Radar</span>
+        <div class="metric-value-row">
+          <span class="metric-value" id="metricOppsCount">9</span>
+          <span class="metric-badge amber">Active Tracking</span>
+        </div>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Last Executive Sync</span>
+        <div class="metric-value-row">
+          <span class="metric-value small" id="metricLastSync">Never</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECTED INBOXES SECTION -->
+    <section class="section inboxes-section">
+      <div class="section-header">
+        <div>
+          <h2>Connected Inboxes</h2>
+          <p class="subtitle">Secure IMAP SSL access with Google App Passwords. Encrypted at rest.</p>
+        </div>
+        <button class="btn btn-outline" id="btnOpenAddInbox">
+          + Add Inbox Account
+        </button>
+      </div>
+
+      <div class="inboxes-grid" id="inboxesGrid">
+        <!-- Inbox cards will be dynamically rendered here -->
+      </div>
+    </section>
+
+    <!-- EXECUTIVE BRIEFING SECTION -->
+    <section class="section briefing-section">
+      <div class="section-header">
+        <div>
+          <h2>Daily Executive Briefing</h2>
+          <p class="subtitle" id="briefingSubtitle">Morning & Night intelligent summaries synthesized by Groq AI</p>
+        </div>
+        <div class="briefing-header-actions">
+          <button class="btn btn-sm btn-outline" id="btnCopyBriefing">
+            📋 Copy Markdown
+          </button>
+          <button class="btn btn-sm btn-outline" id="btnSendTelegram">
+            📱 Send to Telegram
+          </button>
+        </div>
+      </div>
+
+      <div id="briefingContainer">
+        <!-- Briefing dynamic content rendered here -->
+        <div class="briefing-empty-state" id="emptyBriefingState">
+          <div class="empty-icon">☕</div>
+          <h3>No Briefing Generated Yet</h3>
+          <p>Connect your inboxes and click <strong>"Run Intelligence Scan"</strong> to generate your first zero-noise briefing.</p>
+          <button class="btn btn-primary" id="btnFirstScan">Start First Scan</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ADD INBOX MODAL -->
+  <div class="modal-overlay" id="addInboxModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Connect New Inbox Account</h3>
+        <button class="btn-close" id="btnCloseAddInboxModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Guided 3 Steps -->
+        <div class="steps-progress">
+          <div class="step-badge active">1. Open Google Security</div>
+          <div class="step-badge active">2. Generate 16-Letter Code</div>
+          <div class="step-badge active">3. Paste & Connect</div>
+        </div>
+
+        <div class="guide-box">
+          <p><strong>Step 1:</strong> Make sure 2-Step Verification is ON in your Google Account.</p>
+          <p><strong>Step 2:</strong> Click the button below to generate a 16-letter App Password (name it <code>InboxAgent</code>):</p>
+          <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener" class="btn btn-sm btn-amber guide-btn">
+            🔗 Open Google App Passwords Page ↗
+          </a>
+        </div>
+
+        <form id="addInboxForm">
+          <div class="form-group">
+            <label for="accountLabel">Account Label / Category</label>
+            <select id="accountLabel" class="form-control" required>
+              <option value="College">🎓 College / University Email</option>
+              <option value="Projects">💻 Dev & Projects Email</option>
+              <option value="Personal">🏠 Personal Email</option>
+              <option value="Career">💼 Career & Internships Email</option>
+              <option value="Freelance">⚡ Freelance / Business Email</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="emailAddress">Email Address</label>
+            <input type="email" id="emailAddress" class="form-control" placeholder="your.name@gmail.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="appPassword">16-Character Google App Password</label>
+            <input type="password" id="appPassword" class="form-control font-mono" placeholder="abcd efgh ijkl mnop" required />
+            <span class="hint">The spaces are automatically ignored. Never your real Google password.</span>
+          </div>
+
+          <div id="addInboxStatus" class="status-msg"></div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="btnCancelAddInbox">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="btnSubmitAddInbox">Test & Connect Inbox</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS & KEYS MODAL -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Settings & Integrations</h3>
+        <button class="btn-close" id="btnCloseSettingsModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="settingsForm">
+          <div class="form-group">
+            <label for="userName">Your Name</label>
+            <input type="text" id="userName" class="form-control" value="Arsha" required />
+          </div>
+
+          <div class="form-group">
+            <label for="userAcademic">Academic & Builder Stage</label>
+            <input type="text" id="userAcademic" class="form-control" value="1st Year B.Tech CSE" required />
+          </div>
+
+          <div class="form-group">
+            <label for="targetInterests">Opportunity Radar Targets</label>
+            <textarea id="targetInterests" class="form-control" rows="2">Scholarships (FFE, Tata Pankh, Reliance), Hackathons (SIH, Devfolio, Unstop), AI Builder Tech News (FastAPI, Groq, Voice AI)</textarea>
+          </div>
+
+          <hr class="divider">
+
+          <div class="form-group">
+            <label for="groqApiKey">Groq API Key (Free, Instant Summaries)</label>
+            <input type="password" id="groqApiKey" class="form-control font-mono" placeholder="gsk_..." />
+            <span class="hint">Get your free key in 30 seconds at <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>. If left blank, heuristic summarizer is used.</span>
+          </div>
+
+          <hr class="divider">
+
+          <div class="form-group">
+            <label for="telegramBotToken">Telegram Bot Token (Optional Phone Delivery)</label>
+            <input type="password" id="telegramBotToken" class="form-control font-mono" placeholder="123456789:ABCDefgh..." />
+            <span class="hint">Create a bot on Telegram with <strong>@BotFather</strong> to receive daily briefings on your phone.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="telegramChatId">Telegram Chat ID</label>
+            <input type="text" id="telegramChatId" class="form-control font-mono" placeholder="e.g. 987654321" />
+            <span class="hint">Message <strong>@userinfobot</strong> on Telegram to see your numeric Chat ID.</span>
+          </div>
+
+          <div class="tg-test-row">
+            <button type="button" class="btn btn-sm btn-outline" id="btnTestTelegram">
+              🔔 Send Test Notification
+            </button>
+            <span id="tgTestStatus" class="tg-status"></span>
+          </div>
+
+          <div id="settingsStatus" class="status-msg"></div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="btnCancelSettings">Close</button>
+            <button type="submit" class="btn btn-primary" id="btnSaveSettings">Save Preferences</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCANNING PROGRESS MODAL -->
+  <div class="modal-overlay" id="loadingModal">
+    <div class="modal-content text-center loading-box">
+      <div class="spinner"></div>
+      <h3 id="loadingTitle">Scanning All Inboxes...</h3>
+      <p id="loadingDesc">Connecting via IMAP SSL, dropping OTPs & newsletter noise, tracking opportunities...</p>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
